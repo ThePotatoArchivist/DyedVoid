@@ -33,7 +33,7 @@ public class DyedVoidBlocks {
         return BlockBehaviour.Properties.of()
                 .strength(0)
                 .destroyTime(3)
-                .sound(DyedVoidSounds.VOID_BLOCK_SOUND_GROUP)
+                .sound(DyedVoidBlockSounds.VOID)
                 .noTerrainParticles();
     }
 

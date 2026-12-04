@@ -13,8 +13,6 @@ import net.minecraft.world.item.DyeColor;
 
 import java.util.concurrent.CompletableFuture;
 
-import static net.minecraft.util.Util.makeDescriptionId;
-
 public class LangGenerator extends FabricLanguageProvider {
 
     public LangGenerator(FabricPackOutput dataOutput, CompletableFuture<Provider> registryLookup) {
@@ -42,6 +40,6 @@ public class LangGenerator extends FabricLanguageProvider {
 
         translationBuilder.add(DyedVoidBlocks.END_VOID, "End Void Block");
         translationBuilder.add("itemGroup.dyedvoid.group", "The Dyed Void");
-        translationBuilder.add(makeDescriptionId("subtitles", DyedVoidSounds.FILL_VOID_BOTTLE.location()), "Bottle truly empties");
+        translationBuilder.add(DyedVoidSounds.FILL_VOID_BOTTLE, "Bottle truly empties");
     }
 }
