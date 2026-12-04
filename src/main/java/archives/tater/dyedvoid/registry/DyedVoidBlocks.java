@@ -1,7 +1,7 @@
 package archives.tater.dyedvoid.registry;
 
-import archives.tater.dyedvoid.block.ColoredVoidBlock;
 import archives.tater.dyedvoid.block.EndVoidBlock;
+import archives.tater.dyedvoid.block.VoidBlock;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,12 +37,7 @@ public class DyedVoidBlocks {
                 .noTerrainParticles();
     }
 
-    public static final ColorCollection<Block> VOID = ColorCollection.registerBlocks(
-            DyedVoidBlockItemIds.VOID,
-            DyedVoidBlocks::register,
-            ColoredVoidBlock::new,
-            _ -> voidBlock()
-    );
+    public static final ColorCollection<Block> VOID = DyedVoidBlockItemIds.VOID.map(id -> register(id, VoidBlock::new, voidBlock()));
 
     public static final Block END_VOID = register(DyedVoidBlockItemIds.END_VOID, EndVoidBlock::new, voidBlock());
 

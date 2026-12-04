@@ -1,6 +1,5 @@
 package archives.tater.dyedvoid.datagen;
 
-import archives.tater.dyedvoid.block.ColoredVoidBlock;
 import archives.tater.dyedvoid.registry.DyedVoidBlocks;
 import archives.tater.dyedvoid.registry.DyedVoidItems;
 import archives.tater.dyedvoid.registry.DyedVoidSounds;
@@ -10,6 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.ColorCollection;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -34,8 +34,8 @@ public class LangGenerator extends FabricLanguageProvider {
     @Override
     public void generateTranslations(Provider registriesLookup, TranslationBuilder translationBuilder) {
         translationBuilder.add(DyedVoidItems.VOID_BOTTLE_ITEM, "Bottle of Void");
-        DyedVoidBlocks.VOID.forEach(block ->
-                translationBuilder.add(block, getName(((ColoredVoidBlock) block).color))
+        ColorCollection.zipApply(ColorCollection.VALUES, DyedVoidBlocks.VOID, (color, block) ->
+                translationBuilder.add(block, getName(color))
         );
 
         translationBuilder.add(DyedVoidBlocks.END_VOID, "End Void Block");
