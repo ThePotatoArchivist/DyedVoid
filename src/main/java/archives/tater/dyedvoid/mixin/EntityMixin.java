@@ -2,15 +2,18 @@ package archives.tater.dyedvoid.mixin;
 
 import archives.tater.dyedvoid.DyedVoid;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -22,6 +25,9 @@ public abstract class EntityMixin {
 
     @Shadow
     protected abstract double getEffectiveGravity();
+
+    @Shadow
+    public double fallDistance;
 
     @SuppressWarnings("ConstantValue")
     @ModifyReturnValue(
@@ -45,11 +51,12 @@ public abstract class EntityMixin {
     }
 
 
-    @ModifyExpressionValue(
-            method = "checkFallDamage",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isInWater()Z")
+    @Inject(
+            method = "updateFallDistanceAndCheckFallDamage",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;checkFallDamage(ZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V")
     )
-    private boolean noFallDamageGravity(boolean original) {
-        return original || getEffectiveGravity() == 0;
+    private void noFallDamageGravity(double movementY, boolean onGround, BlockState state, BlockPos pos, CallbackInfo ci) {
+        if (getEffectiveGravity() == 0)
+            fallDistance = 0;
     }
 }

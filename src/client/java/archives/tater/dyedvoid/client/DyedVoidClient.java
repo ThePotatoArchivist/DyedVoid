@@ -10,12 +10,15 @@ import archives.tater.dyedvoid.registry.DyedVoidBlocks;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltInBlockModelsCallback;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.block.BuiltInBlockModels;
 import net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.special.EndCubeSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -38,9 +41,9 @@ public class DyedVoidClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        BlockEntityRenderers.register(DyedVoidBlockEntities.END_VOID, _ -> new EndVoidBlockEntityRenderer());
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, DyedVoidBlockEntities.END_VOID, _ -> new EndVoidBlockEntityRenderer());
 
-        SpecialModelRenderers.ID_MAPPER.put(DyedVoid.id("void_block"), VoidBlockSpecialRenderer.Unbaked.CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, DyedVoid.id("void_block"), VoidBlockSpecialRenderer.Unbaked.CODEC);
 
         BuiltInBlockModelsCallback.EVENT.register(builder -> {
             for (var block : DyedVoidBlocks.ALL_VOID_BLOCKS)

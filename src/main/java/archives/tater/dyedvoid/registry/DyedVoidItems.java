@@ -13,7 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
@@ -24,6 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 public class DyedVoidItems {
@@ -52,7 +52,7 @@ public class DyedVoidItems {
             .stacksTo(16)
             .craftRemainder(Items.GLASS_BOTTLE)
             .usingConvertsTo(Items.GLASS_BOTTLE)
-            .component(DataComponents.CONSUMABLE, new Consumable(1.6f, ItemUseAnimation.DRINK, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), false, List.of(
+            .component(DataComponents.CONSUMABLE, new Consumable(1.6f, ItemUseAnimation.DRINK, Optional.empty(), false, List.of(
                     new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.LEVITATION, 200)),
                     new ExhaustConsumeEffect(12),
                     new SetAirConsumeEffect(0)

@@ -1,4 +1,4 @@
-// 26.3-rc-3	-999999999-01-01T00:00:00	The Dyed Void/Block Loot Tables
+// 26.4-rc-1	-999999999-01-01T00:00:00	The Dyed Void/Block Loot Tables
 604802107ba7d409d70904713b68da7e882ac208 data/dyedvoid/loot_table/blocks/black_void.json
 bea32b91a924c6585c7a307a1f871a9aaf83094f data/dyedvoid/loot_table/blocks/blue_void.json
 255ffc3d75c839cbec4051ec6d132c66043e89d6 data/dyedvoid/loot_table/blocks/brown_void.json
